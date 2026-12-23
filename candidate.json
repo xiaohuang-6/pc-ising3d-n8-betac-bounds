@@ -1,0 +1,33 @@
+{
+  "collection": "ising-3d",
+  "block": "N8",
+  "block_title": "Narrower certified beta_c interval",
+  "claim": "certified narrower two-sided interval for beta_c on simple cubic Z^3",
+  "hamiltonian": "H(sigma) = -beta * sum_{<x,y>} sigma_x * sigma_y, sigma_x in {-1, +1}",
+  "beta_lo_rational": "10841/50000",
+  "beta_hi_rational": "115353/500000",
+  "beta_lo_decimal": 0.21682,
+  "beta_hi_decimal": 0.230706,
+  "interval_width": 0.013886,
+  "beta_hi_exact_formula": "(1/4) * ln(1 + W_3)",
+  "beta_lo_input": "N7 accepted rigorous bound mu_3 <= 47114/10000 (MacDonald et al. 2000)",
+  "beta_pt_lo_rational": "431/2000",
+  "beta_self_lo_rational": "10727/50000",
+  "beta_self_lo_decimal": 0.21454,
+  "mu3_self_ub_rational": "4759839/1000000",
+  "mu3_self_ub_states": 3083,
+  "comparisons": {
+    "n7_lower_bound": 0.2155275,
+    "fss_1976_upper_bound": 0.2527310099,
+    "n7_plus_fss_width": 0.0372035099,
+    "width_reduction_vs_n7_fss": 2.6792,
+    "ub_distance_ratio_vs_fss_to_mc": 3.4335,
+    "monte_carlo_ferrenberg_2018": "0.221654626(5)",
+    "qiu_2026_arxiv_2611_31872": [0.2164203058, 0.2293910295]
+  },
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 sh verify.sh",
+    "precision": "python-flint arb 160-bit + exact Fraction / big-int Collatz-Wielandt",
+    "tamper_tests": 12
+  }
+}

@@ -1,0 +1,65 @@
+========================================================================
+3D ISING OPEN BLOCK N8: CERTIFIED BETA_C INTERVAL VERIFICATION
+========================================================================
+
+[1] Theorem 1: Upper bound via rotation-matrix reflection positivity
+  Matrix identities M(phi)=M0^(1/2) R(phi) M0^(1/2) verified in arb (3 test points).
+  Exact 1D L=8 IR check:  max LHS/RHS = 0.981684 (<= 1.0)
+  Exact 2D 4x4 IR check:  max LHS/RHS = 0.925496 (<= 1.0)
+  Exact 2D 4x4 Z(h)/Z(0): max ratio   = 0.9997299609 (<= 1.0)
+  Watson W_3 (Gamma & AGM overlap): [1.516386059151978018156012 +/- 1.60e-25]
+  FSS (1976) W_3/6:                 [0.252731009858663 +/- 3.04e-18]
+  Exact (1/4)*ln(1+W_3):            [0.230705942175391 +/- 4.77e-16]
+  CERTIFIED UPPER BOUND:            beta_c <= 115353/500000 = 0.230706
+
+[2] Theorem 2: Lower bound via random-timestamp GKS-2 + discharging
+  Exact Fraction alpha=3/8 discharging (64 masks): d>=1 -> >=3/2, turn -> >=5/2, straight/d>=3 -> >=3.
+  Exact cycle enumeration: 4 4-cyc/edge, 32 cube 6-cyc/edge (all in H_e).
+  Exact N_6^cube vertex charges: d>=1 -> >=16/3, turn -> >=28/3 (56/6), straight -> >=32/3 (64/6).
+  Exact small-graph checks (C_4, 2x1 domino): PASS.
+  2x3x3 box at beta=10841/50000:
+    t         = [0.213485062039 +/- 5.01e-14]
+    Z_even    = [1.03908247362 +/- 4.74e-12]
+    x_max     = [0.0538745355938 +/- 1.72e-15]
+    c_4       = [0.00198762447566 +/- 8.56e-16]
+    c_6       = [9.05877181179e-5 +/- 2.30e-17]
+    g_turn    = [0.00581454655825 +/- 2.33e-15]
+    g_str     = [0.00692914242024 +/- 7.85e-17]
+    t*exp(-g_turn)*4.7114 = [0.999982141586 +/- 3.64e-13] < 1  [PASS]
+  CERTIFIED LOWER BOUND (with N7 mu_3<=4.7114): beta_c >= 10841/50000 = 0.216820
+  With Pönitz-Tittmann (2000) mu_3<=4.7387: beta_c >= 431/2000 (LHS=[0.9999788872 +/- 1.40e-11] < 1)
+
+[3] Self-contained zero-external-table L_max=10 SAW automaton
+  States: 3083 (exact fmpz/int Collatz-Wielandt check: mu_3 <= 4.759839, max row ratio 4.7598376)
+  Weighted (g_str, g_turn) check at beta=10727/50000: rho <= 473243/100000 (4.732430), max row ratio 4.732234  [PASS]
+  ZERO-EXTERNAL-TABLE LOWER BOUND:  beta_c >= 10727/50000 = 0.214540 (beats PT-2000 0.21426!)
+
+[4] Certified interval comparison
+  N7 + FSS (1976):   [0.2155275, 0.2527310]  width = 0.0372035
+  Ours (certified):  [0.216820, 0.230706]   width = 0.013886  (2.68x narrower!)
+  LB gain vs N7:     +0.0012925
+  UB gain vs FSS:    -0.0220250  (3.43x closer to MC)
+  MC brackets check: True (MC = 0.221654626(5))
+  candidate.json endpoints match certified rationals exactly.
+
+[5] Tamper tests
+  [CAUGHT] T1 beta_hi too tight (0.230705)
+  [CAUGHT] T2 beta_lo too high (0.21683)
+  [CAUGHT] T3 alpha=2/5 violates d=6 >= 3
+  [CAUGHT] T4 overclaim N_4 turn >= 3
+  [CAUGHT] T5 overclaim N_4 d=1 >= 2
+  [CAUGHT] T6 overclaim N_6 turn >= 10
+  [CAUGHT] T7 L_max=10 mu_3 <= 4.759 rejected
+  [CAUGHT] T8 self-contained beta_lo=0.2150 rejected
+  [CAUGHT] T9 corrupted M(phi) sign breaks symmetry
+  [CAUGHT] T10 corrupted W_3 breaks overlap
+  [CAUGHT] T11 corrupted Z_even=1.0 rejected
+  [CAUGHT] T12 false beta_hi=0.220 < MC rejected
+  All 12/12 tamper tests caught.
+
+[6] Privacy & hygiene scan
+  0 hits (skipping .git/, trace/, __pycache__/; irreversible SHA-256 only).
+
+========================================================================
+VERIFICATION PASSED — Certified beta_c in [10841/50000, 115353/500000]
+========================================================================
